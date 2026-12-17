@@ -5,7 +5,9 @@ $url = 'http://lab.vntu.org/api-server/lab8.php?' . http_build_query([
     'pass' => 'p@ssw0rd',
 ]);
 
-$json = file_get_contents($url);
+// Тестовий режим (?test=1): локальний файл замість сервера, поки API недоступний
+$isTest = isset($_GET['test']);
+$json = file_get_contents($isTest ? __DIR__ . '/test.json' : $url);
 if ($json === false) {
     exit('Не вдалося отримати дані з API');
 }
@@ -98,7 +100,11 @@ function e($value): string
     </style>
 </head>
 <body>
-    <h1>Дані, отримані з REST API</h1>
+    <?php if ($isTest): ?>
+        <h1>ТЕСТОВІ ДАНІ (не з сервера університету)</h1>
+    <?php else: ?>
+        <h1>Дані, отримані з REST API</h1>
+    <?php endif; ?>
     <table>
         <tr>
             <th>№</th>
